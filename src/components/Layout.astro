@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '../style.css';
+import {url,sections,posts} from '../blog';
+const {title,description='Una colección de placeres innecesarios. Relojes, escritura, objetos y meditaciones de Armando Meabe.',image='reloj.webp',active=''}=Astro.props;
+const name='Vicios de Caballero';
+const links=[['','Portada'],...Object.entries(sections),['archivo','Archivo']];
+const all=await posts();
+---
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title? title+' · '+name:name}</title>
+<meta name="description" content={description}/>
+<meta name="theme-color" content="#092d23"/>
+<meta property="og:title" content={title || name}/>
+<meta property="og:description" content={description}/>
+<meta property="og:image" content={new URL(url('img/'+image), Astro.site)}/>
+<link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>
+<link rel="icon" href={url('icon.svg')}/>
+<link rel="alternate" type="application/rss+xml" href={url('rss.xml')} title={name}/>
+</head>
+<body>
+<header>
+<div class="mast wrap">
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+<a class="by" href={url('autor/')}>Por Armando Meabe</a>
+<a href={url()} class="brand">Vicios <i>de</i> Caballero<small>Una colección de placeres innecesarios</small></a>
+<button class="search" aria-label="Buscar artículos"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><span>Buscar</span></button>
+</div>
+<nav id="nav">{links.map(([path,label])=><a aria-current={active===label?'page':undefined} href={url(path?path+'/':'')}>{label}</a>)}<a class="mobile" href={url('autor/')}>El autor</a></nav>
+</header>
+<main><slot/></main>
+<footer><div class="wrap"><a href={url()}>Vicios de Caballero</a><a href={url('autor/')}>El autor</a><a href={url('archivo/')}>Archivo</a><a href={url('rss.xml')}>RSS</a></div></footer>
+<dialog aria-label="Buscar artículos">
+<form method="dialog"><label for="q">Buscar en la revista</label><button aria-label="Cerrar">×</button></form>
+<input id="q" type="search" autocomplete="off" placeholder="Título, tema o palabra…" autofocus/>
+{all.map(p=><a class="result" data-text={[p.data.section,p.data.description,p.body].join(' ')} href={url(p.id+'/')}>{p.data.title}</a>)}
+<p hidden id="empty">No encontramos artículos con esas palabras.</p>
+</dialog>
+<script>
+const menu=document.querySelector('.menu')!;
+menu.addEventListener('click',()=>{
+ const open=document.querySelector('nav')!.classList.toggle('open');
+ menu.setAttribute('aria-expanded',String(open));
+});
+const dialog=document.querySelector('dialog')!;
+document.querySelector('.search')!.addEventListener('click',()=>dialog.showModal());
+const input=document.querySelector<HTMLInputElement>('#q')!;
+const norm=(s:string)=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+input.addEventListener('input',()=>{
+ const terms=norm(input.value).trim().split(/\s+/);
+ let count=0;
+ dialog.querySelectorAll<HTMLElement>('.result').forEach(a=>{
+   const text=norm(a.textContent+' '+a.dataset.text);
+   a.hidden=!terms.every(t=>text.includes(t));
+   if(!a.hidden)count++;
+ });
+ document.getElementById('empty')!.hidden=count>0;
+});
+</script>
+</body></html>
