@@ -4,7 +4,7 @@ description: "Hace quince días compramos el reloj que tanto queríamos. ¿Qué 
 date: "2026-12-18"
 section: Relojería
 image: estoy-mirando.png
-alt: "Reloj de esfera color champán y brazalete de acero en una muñeca frente a la vidriera de una relojería"
+alt: "TAG Heuer Formula 1 de esfera negra, detalles rojos y correa de caucho en la muñeca frente a una vidriera de relojería"
 featured: false
 ---
 
