@@ -1,0 +1,29 @@
+---
+import Layout from '../components/Layout.astro';
+import Grid from '../components/Grid.astro';
+import Comments from '../components/Comments.astro';
+import {render} from 'astro:content';
+import {url,posts,sections,fecha} from '../blog';
+export async function getStaticPaths(){
+ const all=await posts();
+ return [
+  ...all.map((post,i)=>({params:{slug:post.id},props:{post,next:all[(i+1)%all.length]}})),
+  ...Object.entries({...sections,archivo:'Archivo'}).map(([slug,title])=>({params:{slug},props:{title,items:all.filter(p=>slug==='archivo'||p.data.section===title)}}))
+ ];
+}
+const {post,next,title,items}=Astro.props;
+const {Content}=post?await render(post):{};
+const data=post?.data;
+---
+<Layout title={data?.title||title} description={data?.description} image={data?.image} active={data?.section||title}>
+{post ? <article>
+<small>{data.section}</small>
+<h1>{data.title}</h1>
+<p class="intro">{data.description}</p>
+<time datetime={data.date}>{fecha(data.date)}</time>
+<img src={url('img/'+data.image)} alt={data.alt}/>
+<div class="prose"><Content/></div>
+<Comments/>
+{next.id!==post.id && <a class="next" href={url(next.id+'/')}><small>Seguir leyendo ⟶</small>{next.data.title}</a>}
+</article> : <section class="wrap latest"><h1>{title}</h1>{items.length?<Grid items={items}/>:<p>Próximamente.</p>}</section>}
+</Layout>

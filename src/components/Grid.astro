@@ -1,0 +1,10 @@
+---
+import {url,fecha} from '../blog';
+const {items}=Astro.props;
+---
+<div class="grid">{items.map(({id,data})=>
+<a href={url(id+'/')}>
+<div class="photo"><img loading="lazy" width="768" height="512" src={url('img/'+data.image)} alt={data.alt}/></div>
+<small>{data.section}</small><h3>{data.title}</h3>
+<time datetime={data.date}>{fecha(data.date)}</time>
+</a>)}</div>

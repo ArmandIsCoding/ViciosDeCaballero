@@ -1,0 +1,25 @@
+---
+import Layout from '../components/Layout.astro';
+import Grid from '../components/Grid.astro';
+import {posts,url} from '../blog';
+const all=await posts();
+const lead=all.find(p=>p.data.featured) || all[0];
+const {data,id}=lead;
+---
+<Layout active="Portada">
+<div class="green">
+<a href={url(id+'/')} class="hero wrap">
+<div class="copy">
+<small>{data.section}</small>
+<h1>{data.title}</h1>
+<p>{data.description}</p>
+<span class="cta">Leer artículo <span>⟶</span></span>
+</div>
+<div class="photo"><img fetchpriority="high" src={url('img/'+data.image)} alt={data.alt}/></div>
+</a>
+</div>
+<section class="wrap latest">
+<div class="heading"><h2>Últimos artículos</h2><a href={url('archivo/')}>Ver archivo ⟶</a></div>
+<Grid items={all.filter(p=>p.id!==id).slice(0,8)}/>
+</section>
+</Layout>

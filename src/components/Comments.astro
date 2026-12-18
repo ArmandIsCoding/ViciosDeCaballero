@@ -1,0 +1,23 @@
+---
+const project = import.meta.env.PUBLIC_COMMENTBOX_ID;
+---
+{project && <section class="tertulia">
+  <h2>La tertulia</h2>
+  <p>Todo caballero tiene una historia que contar.</p>
+  <button data-comments={project}>Cargar comentarios de CommentBox</button>
+  <div class="commentbox"></div>
+</section>}
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-comments]');
+  button?.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      const { default: commentBox } = await import('commentbox.io');
+      commentBox(button.dataset.comments);
+      button.hidden = true;
+    } catch {
+      button.disabled = false;
+      button.textContent = 'Reintentar la carga';
+    }
+  });
+</script>
