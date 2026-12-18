@@ -25,6 +25,6 @@ Las secciones admitidas son Relojería, Escritura, Objetos de deseo, El buen beb
 
 ## Publicación
 
-En Settings → Pages seleccionar GitHub Actions. La integración valida los pull requests y publica main. La ruta inicial es /ViciosDeCaballero/. Para el dominio propio, después de configurar DNS y Pages, definir en las variables de Actions SITE_URL con el valor https://viciosdecaballero.com.ar y BASE_PATH con el valor / y volver a ejecutar el flujo.
+En Settings → Pages seleccionar GitHub Actions. La integración valida los pull requests y publica main. La compilación usa https://viciosdecaballero.com.ar y la raíz /. En Pages, guardar viciosdecaballero.com.ar como dominio personalizado. Configurar el DNS del dominio y www. Activar HTTPS cuando el certificado esté disponible. Para otra ubicación se pueden definir SITE_URL y BASE_PATH en las variables de Actions.
 
 La tertulia se muestra al definir la variable pública PUBLIC_COMMENTBOX_ID con el ID del proyecto de CommentBox y recompilar. El lector elige cargar el servicio. Configurar moderación y dominios permitidos en el proveedor antes de habilitarlo.

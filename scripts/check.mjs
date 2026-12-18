@@ -1,6 +1,6 @@
 import {readdirSync,readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
-const base=process.env.BASE_PATH||'/ViciosDeCaballero/';
+const base=process.env.BASE_PATH||'/';
 const files=readdirSync('dist',{recursive:true}).filter(x=>x.endsWith('.html'));
 for (const file of files) {
   const html=readFileSync('dist/'+file,'utf8');
