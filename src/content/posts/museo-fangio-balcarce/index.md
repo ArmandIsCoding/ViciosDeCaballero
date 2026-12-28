@@ -30,7 +30,7 @@ Es que hasta ese momento estaba admirando una de las carrocerías más lindas qu
 Cuando por fin conseguí acomodarme, con bastante trabajo y desde afuera, me acordé de que después había que correr.
 
 <figure>
-<a class="photo" data-film="color" href="../img/museo-fangio-balcarce/guardabarros.webp"><img src="../img/museo-fangio-balcarce/guardabarros.webp" width="1379" height="1034" alt="Vista desde atrás del auto celeste con el parabrisas bajo, los guardabarros y la rueda de auxilio" loading="lazy" decoding="async"></a>
+<a class="photo" data-film="color" href="../img/museo-fangio-balcarce/guardabarros.webp"><img src="../img/museo-fangio-balcarce/guardabarros.webp" width="1379" height="1034" alt="Auto azul visto desde atrás, con guardabarros redondeados y parabrisas bajo" loading="lazy" decoding="async"></a>
 <a class="photo" data-film="color" href="../img/museo-fangio-balcarce/crespi.webp"><img src="../img/museo-fangio-balcarce/crespi.webp" width="1379" height="1034" alt="Fórmula Renault número 100 de Juan Manuel Fangio II con el motor al descubierto detrás del asiento" loading="lazy" decoding="async"></a>
 </figure>
 
