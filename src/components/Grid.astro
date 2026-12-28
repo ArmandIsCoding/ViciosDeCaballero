@@ -1,10 +1,23 @@
 ---
-import {url,fecha} from '../blog';
-const {items}=Astro.props;
+import {url,fecha,minutes} from '../blog';
+import Icon from './Icon.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { items: CollectionEntry<'posts'>[]; }
+const {items} = Astro.props;
 ---
-<div class="grid">{items.map(({id,data})=>
-<a href={url(id+'/')}>
-<div class="photo"><img loading="lazy" width="768" height="512" src={url('img/'+data.image)} alt={data.alt}/></div>
-<small>{data.section}</small><h3>{data.title}</h3>
-<time datetime={data.date}>{fecha(data.date)}</time>
-</a>)}</div>
+<div class="grid">
+  {items.map(({id,data,body}) =>
+    <a class="card" href={url(id+'/')}>
+      <div class="photo" data-film={data.film}>
+        <img loading="lazy" width="768" height="512" src={url('img/'+data.image)} alt={data.alt}/>
+      </div>
+      <div class="kicker">{data.section}</div>
+      <h2>{data.title}</h2>
+      <div class="meta">
+        <time datetime={data.date}>{fecha(data.date)}</time>
+        <span class="duration"><Icon name="clock"/>{minutes(body)} min</span>
+      </div>
+    </a>
+  )}
+</div>

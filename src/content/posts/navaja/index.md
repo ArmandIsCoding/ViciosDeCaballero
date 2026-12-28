@@ -3,8 +3,9 @@ title: "Una navaja en el cajón"
 description: "Sobre las herramientas que encuentran su lugar en casa a fuerza de pequeños favores."
 date: "2026-12-15"
 section: Objetos de deseo
+film: mono
 image: serie-2.webp
-alt: "Navaja de madera y latón sobre lona verde"
+alt: "Navaja de madera y latón sobre una lona"
 featured: false
 ---
 

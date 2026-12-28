@@ -1,0 +1,34 @@
+<!-- Las curvas se aplican al mostrar la foto. Plata neutraliza la luz amarilla
+     del museo y deja visibles los rojos de la carrocería. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="plata" color-interpolation-filters="sRGB">
+      <feColorMatrix values="
+        .86 .00 .14 0 0
+        .15 .82 .03 0 0
+        .15 .76 .09 0 0
+        0   0    0   1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues=".045 .18 .47 .75 .99"/>
+        <feFuncG type="table" tableValues=".057 .21 .50 .76 .98"/>
+        <feFuncB type="table" tableValues=".068 .24 .52 .775 .955"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="color" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values=".65"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues=".055 .196 .49 .775 1"/>
+        <feFuncG type="table" tableValues=".065 .219 .515 .77 .98"/>
+        <feFuncB type="table" tableValues=".079 .244 .53 .76 .936"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="mono" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues=".048 .196 .51 .805 .995"/>
+        <feFuncG type="table" tableValues=".048 .196 .51 .805 .995"/>
+        <feFuncB type="table" tableValues=".048 .196 .51 .805 .995"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>

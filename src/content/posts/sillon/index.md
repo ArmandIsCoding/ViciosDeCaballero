@@ -3,6 +3,7 @@ title: "El sillón que nadie ocupa"
 description: "Una reflexión sobre la extraña costumbre de guardar lo mejor para las visitas."
 date: "2026-12-14"
 section: Meditaciones
+film: mono
 image: serie-3.webp
 alt: "Sillón de cuero junto a la ventana de una biblioteca"
 featured: false

@@ -16,12 +16,33 @@ date: "2026-12-18"
 section: Relojería
 image: reloj.webp
 alt: "Cronógrafo de esfera negra"
+film: color
 featured: false
 draft: true
 ---
 ```
 
-Las secciones admitidas son Relojería, Escritura, Objetos de deseo, El buen beber y Meditaciones. Quitar draft para mostrar la nota. Los borradores en repositorios públicos son visibles en GitHub. Dejar siempre una nota publicada. La portada elige la destacada más reciente o, en su defecto, la última publicada. Revisar las cinco notas iniciales, sus fechas y la biografía antes del lanzamiento. Las imágenes iniciales son ilustraciones generadas con IA.
+Las secciones admitidas son Relojería, Escritura, Objetos de deseo, El buen beber y Meditaciones. Quitar `draft` para mostrar la nota. Los borradores en repositorios públicos son visibles en GitHub. Dejar siempre una nota publicada. La portada abre con la destacada más reciente y permite recorrer hasta tres notas con `featured: true`. Si no hay destacadas, abre con la última publicada. Las imágenes iniciales son ilustraciones generadas con IA.
+
+## Fotografía
+
+Elegir un tratamiento con el campo opcional `film` de la nota. La revista aplica una curva de tonos y una textura de grano al mostrar la imagen, también al ampliarla. Los archivos originales y las imágenes que reciben las redes sociales se mantienen intactos.
+
+| Valor | Uso |
+| --- | --- |
+| `color` | Color moderado, sombras frías y luces cálidas. Es el valor predeterminado. |
+| `mono` | Blanco y negro con grano más marcado. |
+| `plata` | Compensación de la iluminación amarilla sobre el Mercedes del Museo Fangio. Conserva el rojo del número 18. |
+
+Para las destacadas, elegir una foto horizontal y comprobar el recorte en celular y en escritorio. El titular ocupa el lado izquierdo en escritorio y la parte inferior en celular. En la nota, un clic abre el encuadre completo.
+
+Para sumar fotos a la galería dentro del texto, usar un bloque como el siguiente. Poner dos enlaces dentro del mismo `figure` para mostrar fotos lado a lado. Indicar el tamaño real y describir la imagen en `alt`.
+
+```html
+<figure>
+<a class="photo" data-film="mono" href="../img/reloj.webp"><img src="../img/reloj.webp" width="1536" height="1024" alt="Cronógrafo de esfera negra sobre un escritorio" loading="lazy" decoding="async"></a>
+</figure>
+```
 
 ## Publicación
 

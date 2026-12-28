@@ -3,6 +3,7 @@ title: "Un día de playa en Balcarce"
 description: "Si están en Mar del Plata y se guardan la visita al Museo Fangio para un día de lluvia, corren un riesgo bastante serio. Por ahí les toca toda la semana linda."
 date: "2026-12-28"
 section: Meditaciones
+film: plata
 image: museo-fangio-balcarce/mercedes-18.webp
 alt: "Mercedes-Benz W 196 R carenado, con el 18 en rojo y el tapizado a cuadros, en el Museo Juan Manuel Fangio de Balcarce"
 featured: true
@@ -28,9 +29,9 @@ Es que hasta ese momento estaba admirando una de las carrocerías más lindas qu
 
 Cuando por fin conseguí acomodarme, con bastante trabajo y desde afuera, me acordé de que después había que correr.
 
-<figure style="margin:1.7em 0;display:grid;align-items:center;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
-<a href="/img/museo-fangio-balcarce/guardabarros.webp" style="display:block;line-height:0"><img src="/img/museo-fangio-balcarce/guardabarros.webp" width="1379" height="1034" alt="Vista desde atrás del auto celeste con el parabrisas bajo, los guardabarros y la rueda de auxilio" loading="lazy" decoding="async"></a>
-<a href="/img/museo-fangio-balcarce/crespi.webp" style="display:block;line-height:0"><img src="/img/museo-fangio-balcarce/crespi.webp" width="1379" height="1034" alt="Fórmula Renault número 100 de Juan Manuel Fangio II con el motor al descubierto detrás del asiento" loading="lazy" decoding="async"></a>
+<figure>
+<a class="photo" data-film="color" href="../img/museo-fangio-balcarce/guardabarros.webp"><img src="../img/museo-fangio-balcarce/guardabarros.webp" width="1379" height="1034" alt="Vista desde atrás del auto celeste con el parabrisas bajo, los guardabarros y la rueda de auxilio" loading="lazy" decoding="async"></a>
+<a class="photo" data-film="color" href="../img/museo-fangio-balcarce/crespi.webp"><img src="../img/museo-fangio-balcarce/crespi.webp" width="1379" height="1034" alt="Fórmula Renault número 100 de Juan Manuel Fangio II con el motor al descubierto detrás del asiento" loading="lazy" decoding="async"></a>
 </figure>
 
 Es espectacular ver esas máquinas en persona. En las viejas fotos de las carreras uno se esfuerza por distinguir la cabeza de Fangio. En Balcarce puede agacharse al lado del auto, poner los ojos más o menos a la altura a la que los tenía él y tratar de ver lo que veía Fangio.
@@ -41,9 +42,9 @@ Los autos están impecables. Y hay algo que, en medio del entusiasmo por verlos 
 
 ¿Qué se sentirá al aflojar una tuerca que uno mismo apretó cuarenta y pico de años atrás?
 
-<figure style="margin:1.7em 0;display:grid;align-items:center;gap:10px;grid-template-columns:1379fr 776fr">
-<a href="/img/museo-fangio-balcarce/taller.webp" style="display:block;line-height:0"><img src="/img/museo-fangio-balcarce/taller.webp" width="1379" height="1034" alt="El viejo taller del museo con el auto número 3, las herramientas y el cartel de Pirelli" loading="lazy" decoding="async"></a>
-<a href="/img/museo-fangio-balcarce/ventana.webp" style="display:block;line-height:0"><img src="/img/museo-fangio-balcarce/ventana.webp" width="776" height="1034" alt="Una aceitera y una lata de Castrol al sol junto a la ventana del taller" loading="lazy" decoding="async"></a>
+<figure class="workshop">
+<a class="photo" data-film="mono" href="../img/museo-fangio-balcarce/taller.webp"><img src="../img/museo-fangio-balcarce/taller.webp" width="1379" height="1034" alt="El viejo taller del museo con el auto número 3, las herramientas y el cartel de Pirelli" loading="lazy" decoding="async"></a>
+<a class="photo" data-film="color" href="../img/museo-fangio-balcarce/ventana.webp"><img src="../img/museo-fangio-balcarce/ventana.webp" width="776" height="1034" alt="Una aceitera y una lata de Castrol al sol junto a la ventana del taller" loading="lazy" decoding="async"></a>
 </figure>
 
 Cada vez que repaso las fotos del viaje me hace gracia la de la derecha. Hice sesenta y cuatro kilómetros para ver las Flechas de Plata y terminé haciéndole un retrato a una lata de Castrol.
@@ -52,11 +53,11 @@ Me encantó ese rincón del [viejo taller](https://www.museofangio.com/es/visita
 
 Los santafesinos tenemos, además, el gusto de doblar una esquina y encontrarnos con esa sonrisa inconfundible del [Lole Reutemann](https://www.museofangio.com/es/informacion/novedades/46-37___aniversario_museo_fangio/).
 
-Y ahí nomás aparece el McLaren blanco y rojo de [Ayrton Senna](https://www.mclaren.com/racing/heritage/formula-1/drivers/ayrton-senna/). Para contarles lo que me pasó delante de ese auto tuve que [escribir una nota aparte](/senna-y-mi-papa/).
+Y ahí nomás aparece el McLaren blanco y rojo de [Ayrton Senna](https://www.mclaren.com/racing/heritage/formula-1/drivers/ayrton-senna/). Para contarles lo que me pasó delante de ese auto tuve que [escribir una nota aparte](../senna-y-mi-papa/).
 
-<figure style="margin:1.7em 0;display:grid;align-items:center;gap:10px;grid-template-columns:1fr 1fr">
-<a href="/img/museo-fangio-balcarce/reutemann.webp" style="display:block;line-height:0"><img src="/img/museo-fangio-balcarce/reutemann.webp" width="776" height="1034" alt="Retrato en blanco y negro de Carlos Reutemann con su buzo de piloto" loading="lazy" decoding="async"></a>
-<a href="/img/museo-fangio-balcarce/senna.webp" style="display:block;line-height:0"><img src="/img/museo-fangio-balcarce/senna.webp" width="776" height="1034" alt="El McLaren blanco y rojo en la sala dedicada a Ayrton Senna" loading="lazy" decoding="async"></a>
+<figure>
+<a class="photo" data-film="mono" href="../img/museo-fangio-balcarce/reutemann.webp"><img src="../img/museo-fangio-balcarce/reutemann.webp" width="776" height="1034" alt="Retrato en blanco y negro de Carlos Reutemann con su buzo de piloto" loading="lazy" decoding="async"></a>
+<a class="photo" data-film="color" href="../img/museo-fangio-balcarce/senna.webp"><img src="../img/museo-fangio-balcarce/senna.webp" width="776" height="1034" alt="El McLaren blanco y rojo en la sala dedicada a Ayrton Senna" loading="lazy" decoding="async"></a>
 </figure>
 
 Si van, vayan con tiempo. En la [página del museo](https://www.museofangio.com/es/informacion/organiza-tu-visita/) calculan entre una y tres horas para recorrerlo. Yo reservaría las tres. Sospecho que la estimación de una hora la hizo alguien que consiguió ir siempre para adelante.
@@ -73,8 +74,8 @@ El otro es [*Fangio, sus 200 carreras*](https://www.museofangio.com/store/es/pro
 
 Y a veces hay una diferencia considerable entre lo que dice la clasificación y lo que cuenta el hombre.
 
-<figure style="margin:1.7em 0;display:grid;align-items:center;gap:10px;grid-template-columns:1fr">
-<a href="/img/museo-fangio-balcarce/chevrolet-38.webp" style="display:block;line-height:0"><img src="/img/museo-fangio-balcarce/chevrolet-38.webp" width="1379" height="1034" alt="La cupé Chevrolet negra con el 38 en la puerta, las correas de cuero sobre el capot y BALCARCE en el techo" loading="lazy" decoding="async"></a>
+<figure>
+<a class="photo" data-film="mono" href="../img/museo-fangio-balcarce/chevrolet-38.webp"><img src="../img/museo-fangio-balcarce/chevrolet-38.webp" width="1379" height="1034" alt="La cupé Chevrolet negra con el 38 en la puerta, las correas de cuero sobre el capot y BALCARCE en el techo" loading="lazy" decoding="async"></a>
 </figure>
 
 En 1939, gracias a una colecta que organizaron sus amigos de Balcarce, Fangio pudo comprarse una [cupé Chevrolet negra](https://www.museofangio.com/es/visita-virtual/museo-fangio/11-coraje-constancia-y-genio-conductivo/35-chevrolet-cupe-39/) para correr en Turismo Carretera. Llevaba el número 38. Con ella ganó la etapa de Catamarca a San Juan del Gran Premio Extraordinario y [terminó quinto en la general](https://www.museofangio.com/es/juan-manuel-fangio/estadisticas/9/).

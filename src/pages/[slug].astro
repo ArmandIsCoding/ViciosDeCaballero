@@ -1,29 +1,52 @@
 ---
 import Layout from '../components/Layout.astro';
 import Grid from '../components/Grid.astro';
+import Gallery from '../components/Gallery.astro';
 import Comments from '../components/Comments.astro';
+import Icon from '../components/Icon.astro';
 import {render} from 'astro:content';
-import {url,posts,sections,fecha} from '../blog';
-export async function getStaticPaths(){
- const all=await posts();
- return [
-  ...all.map((post,i)=>({params:{slug:post.id},props:{post,next:all[(i+1)%all.length]}})),
-  ...Object.entries({...sections,archivo:'Archivo'}).map(([slug,title])=>({params:{slug},props:{title,items:all.filter(p=>slug==='archivo'||p.data.section===title)}}))
- ];
+import {url,posts,sections,fecha,minutes} from '../blog';
+
+export async function getStaticPaths() {
+  const all = await posts();
+  return [
+    ...all.map((post,i) => ({params:{slug:post.id},props:{post,next:all[(i+1)%all.length]}})),
+    ...Object.entries({...sections,archivo:'Archivo'}).map(([slug,title]) => ({
+      params:{slug},props:{title,items:all.filter(p=>slug==='archivo'||p.data.section===title)}
+    }))
+  ];
 }
-const {post,next,title,items}=Astro.props;
-const {Content}=post?await render(post):{};
-const data=post?.data;
+const {post,next,title,items} = Astro.props;
+const {Content} = post ? await render(post) : {};
+const data = post?.data;
+const section = Object.entries(sections).find(([,name]) => name === data?.section)?.[0];
 ---
 <Layout title={data?.title||title} description={data?.description} image={data?.image} active={data?.section||title}>
-{post ? <article>
-<small>{data.section}</small>
-<h1>{data.title}</h1>
-<p class="intro">{data.description}</p>
-<time datetime={data.date}>{fecha(data.date)}</time>
-<img src={url('img/'+data.image)} alt={data.alt}/>
-<div class="prose"><Content/></div>
-<Comments/>
-{next.id!==post.id && <a class="next" href={url(next.id+'/')}><small>Seguir leyendo ⟶</small>{next.data.title}</a>}
-</article> : <section class="wrap latest"><h1>{title}</h1>{items.length?<Grid items={items}/>:<p>Próximamente.</p>}</section>}
+  {post ? <article>
+    <header class="article-title wrap">
+      <a class="kicker" href={url(section+'/')}>{data.section}</a>
+      <h1>{data.title}</h1>
+      <div class="meta">
+        <a href={url('autor/')}>Por Armando Meabe</a>
+        <time datetime={data.date}>{fecha(data.date)}</time>
+        <span class="duration"><Icon name="clock"/>{minutes(post.body)} min</span>
+      </div>
+    </header>
+    <p class="intro">{data.description}</p>
+    <a class="photo opening" data-film={data.film} href={url('img/'+data.image)}>
+      <img fetchpriority="high" src={url('img/'+data.image)} alt={data.alt}/>
+      <span class="expand"><Icon name="expand"/></span>
+    </a>
+    <div class="prose"><Content/></div>
+    <Comments/>
+    {next.id!==post.id && <a class="next" href={url(next.id+'/')}>
+      <span class="action">Seguir leyendo <Icon name="arrow"/></span>
+      <h2>{next.data.title}</h2>
+    </a>}
+    <Gallery/>
+  </article> :
+  <section class="wrap listing">
+    <div class="heading"><h1>{title}</h1><span>{items.length} {items.length===1?'artículo':'artículos'}</span></div>
+    {items.length ? <Grid items={items}/> : <p>Próximamente.</p>}
+  </section>}
 </Layout>

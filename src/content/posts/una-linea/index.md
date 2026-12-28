@@ -3,8 +3,9 @@ title: "La primera línea de una libreta"
 description: "Una buena excusa para destapar la pluma y perderle el miedo a la página en blanco."
 date: "2026-12-17"
 section: Escritura
+film: mono
 image: serie-0.webp
-alt: "Plumín dorado sobre una hoja manuscrita"
+alt: "Detalle en blanco y negro de un plumín sobre una hoja manuscrita"
 featured: false
 ---
 

@@ -7,3 +7,5 @@ export const sections = {
 export const posts = async () => (await getCollection('posts', p => !p.data.draft))
   .sort((a,b)=>b.data.date.localeCompare(a.data.date));
 export const fecha = (s:string) => new Date(s+'T12:00Z').toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+export const plainText = (body = '') => body.replace(/<[^>]*>/g,' ').replace(/\]\([^)]+\)/g,' ').replace(/[\[*_]/g,'');
+export const minutes = (body?:string) => Math.max(1, Math.ceil(plainText(body).trim().split(/\s+/).length / 220));
