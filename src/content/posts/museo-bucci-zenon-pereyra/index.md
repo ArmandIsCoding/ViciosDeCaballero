@@ -1,6 +1,6 @@
 ---
 title: "Bucci Hnos."
-description: "Fui con mis hermanos a conocer el Museo Bucci, en Zenón Pereyra, provincia de Santa Fe. Recién ahora, mientras elijo las fotos para esta nota, me doy cuenta de que me falta una."
+description: "Fui con mis hermanos a conocer el Museo Bucci, en Zenón Pereyra, provincia de Santa Fe. Y terminé escribiendo sobre otros dos hermanos."
 date: "2026-12-28"
 section: Meditaciones
 film: color
@@ -11,9 +11,9 @@ featured: true
 
 Del Bucci Special tengo una foto de frente, otra de atrás y una del volante tomada a una distancia que le permitiría al tapicero reconocer su trabajo.
 
-De los tres juntos, entre las siete que elegí, ni una.
+También tengo una foto de los tres hermanos juntos. Esa queda en familia.
 
-Tengo, en cambio, una en la que conseguí fotografiar una [Mercedes-Benz 300 SL Panamericana](https://museobucci.com/autos/mercedes-benz-300-sl-panamericana-2/) de frente y de perfil al mismo tiempo.
+Con la [Mercedes-Benz 300 SL Panamericana](https://museobucci.com/autos/mercedes-benz-300-sl-panamericana-2/) me superé. Conseguí sacarle una foto de frente y de perfil al mismo tiempo.
 
 Acá corresponde reconocerle buena parte del mérito a quien puso el espejo.
 
@@ -98,7 +98,7 @@ Si se hacen una escapada a Zenón Pereyra, el museo queda en 25 de Mayo 610. Abr
 
 En el [prólogo del libro de la escudería](https://museobucci.com/wp-content/uploads/2015/06/Libro-Scuderia-Bucci-2015.pdf#page=6), Pablo explica qué es para él hacer un museo. Entre otras cosas, dice que *«es la respuesta a un deseo de unir a las personas»*.
 
-Volví a mirar las siete fotos.
+Volví a mirar las siete fotos que elegí para esta nota.
 
 Hay una cosa que hago bastante seguido. Veo algo que le va a gustar a alguno de mis hermanos, le saco una foto y se la mando.
 
