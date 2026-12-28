@@ -9,7 +9,7 @@ alt: "El Bucci Special plateado, de frente, con la trompa baja y los faros debaj
 featured: true
 ---
 
-Del Bucci Special tengo una foto de frente, otra de atrás y una del volante tomada a una distancia que le permitiría al tapicero reconocer su trabajo.
+Del Bucci Special tengo una foto de frente, otra de atrás y una del volante. Cada vez que miro esa última, se me van los ojos a los dos relojes del tablero.
 
 También tengo una foto de los tres hermanos juntos. Esa queda en familia.
 
