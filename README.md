@@ -48,6 +48,6 @@ Para sumar fotos a la galería dentro del texto, usar un bloque como el siguient
 
 ## Publicación
 
-En Settings → Pages seleccionar GitHub Actions. La integración valida los pull requests y publica main. La compilación usa https://viciosdecaballero.com.ar y la raíz /. En Pages, guardar viciosdecaballero.com.ar como dominio personalizado. Configurar el DNS del dominio y www. Activar HTTPS cuando el certificado esté disponible. Para otra ubicación se pueden definir SITE_URL y BASE_PATH en las variables de Actions.
+En Settings → Pages seleccionar GitHub Actions. La integración valida los pull requests y publica main. La compilación usa https://meabe.ar y la raíz /. En Pages, guardar meabe.ar como dominio personalizado. Configurar el DNS del dominio y www. Activar HTTPS cuando el certificado esté disponible. Para otra ubicación se pueden definir SITE_URL y BASE_PATH en las variables de Actions.
 
 La tertulia se muestra al definir la variable pública PUBLIC_COMMENTBOX_ID con el ID del proyecto de CommentBox y recompilar. El lector elige cargar el servicio. Configurar moderación y dominios permitidos en el proveedor antes de habilitarlo.

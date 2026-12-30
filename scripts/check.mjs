@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
-const origin = new URL(process.env.SITE_URL || 'https://viciosdecaballero.com.ar').origin;
+const origin = new URL(process.env.SITE_URL || 'https://meabe.ar').origin;
 const base = (process.env.BASE_PATH || '/').replace(/\/*$/, '/');
 const files = readdirSync('dist', { recursive: true })
   .filter(file => file.endsWith('.html'))
