@@ -53,6 +53,8 @@ for (const file of files) {
   }
   if (file === 'index.html') checkHome(html);
   pages.push(page.href);
+  assert.equal(html.match(/G-ZGYD3ESHME/g)?.length, 1, file);
+  assert(!html.includes('src="https://www.googletagmanager.com/'), file);
   const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s);
   assert(json, file);
   const graph = JSON.parse(json[1])['@graph'];
