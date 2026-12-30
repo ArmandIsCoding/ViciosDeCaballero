@@ -2,7 +2,7 @@
 title: "Bucci Hnos."
 description: "Fui con mis hermanos a conocer el Museo Bucci, en Zenón Pereyra, provincia de Santa Fe. Y terminé escribiendo sobre otros dos hermanos."
 date: "2026-12-28"
-section: Meditaciones
+section: Historias
 film: color
 image: museo-bucci-zenon-pereyra/special.webp
 alt: "El Bucci Special plateado, de frente, con la trompa baja y los faros debajo de los pliegues de la carrocería"

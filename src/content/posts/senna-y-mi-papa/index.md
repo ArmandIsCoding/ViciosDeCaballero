@@ -2,7 +2,7 @@
 title: "Senna y mi papá"
 description: "Ayer, en el Museo Fangio de Balcarce, vi el escudo de TAG Heuer por todos lados. Era sábado y, por un rato, se hizo domingo."
 date: "2026-12-27"
-section: Relojería
+section: Historias
 film: mono
 image: senna-y-mi-papa.webp
 alt: "Ilustración en blanco y negro de un chico que se da vuelta para mirar a su papá mientras en un televisor de tubo pasa el McLaren de Ayrton Senna"

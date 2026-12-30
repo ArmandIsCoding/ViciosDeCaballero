@@ -1,15 +1,16 @@
 ---
 import Layout from '../components/Layout.astro';
 import {url} from '../blog';
+import {name} from '../editorial';
 import Icon from '../components/Icon.astro';
 ---
-<Layout title="El autor" active="El autor">
+<Layout title="Sobre mí" active="Sobre mí" image="senna-y-mi-papa.webp" description="Soy Armando Meabe, programador, coleccionista de relojes y santafesino.">
   <article class="author-page">
-    <header class="article-title wrap"><span class="kicker">El autor</span><h1>Armando Meabe</h1></header>
+    <header class="article-title wrap"><span class="kicker">Sobre mí</span><h1>{name}</h1></header>
     <div class="prose">
       <p>Soy programador, coleccionista de relojes y santafesino. Paso buena parte del día buscando cómo hacer las cosas en menos tiempo. Después me saco el reloj, le doy cuerda y me quedo un buen rato mirándolo.</p>
-      <p>De esa pequeña contradicción nació <em>Vicios de Caballero</em>. Acá escribo sobre relojes y sobre las excusas que inventamos para comprar uno más. De vez en cuando se cuelan una pluma, una navaja o una pregunta que merece sobremesa.</p>
-      <p>Bienvenido. Arranquemos por <a href={url('relojeria/')}>los relojes</a>.</p>
+      <p>Cuando empecé a escribir, estaba bastante seguro de que iba a hablar de relojes. Un día me senté a contarles por qué me había comprado un TAG Heuer y terminé escribiendo sobre <a href={url('senna-y-mi-papa/')}>mi papá</a>.</p>
+      <p>Ahora, cada vez que me siento a escribir, tengo un poco de curiosidad por ver en qué termina la nota.</p>
       <a class="action" href={url('archivo/')}>Ver archivo <Icon name="arrow"/></a>
     </div>
   </article>

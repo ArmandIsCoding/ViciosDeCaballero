@@ -2,7 +2,7 @@
 title: "La medida de una sobremesa"
 description: "Lo mejor de una botella reservada para una ocasión especial suele ser la persona que se sienta enfrente."
 date: "2026-12-16"
-section: El buen beber
+section: Historias
 image: serie-1.webp
 alt: "Vaso tallado con whisky a contraluz"
 featured: false

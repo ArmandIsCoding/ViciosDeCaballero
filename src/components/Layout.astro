@@ -3,16 +3,16 @@ import '@fontsource-variable/manrope';
 import '@fontsource-variable/newsreader/standard.css';
 import '@fontsource-variable/newsreader/standard-italic.css';
 import '../style.css';
-import {url, sections, posts, plainText} from '../blog';
+import {url, posts, plainText} from '../blog';
+import {name, sections, tagline} from '../editorial';
 import Icon from './Icon.astro';
 import Film from './Film.astro';
 
 const {
-  title, description = 'Una colección de placeres innecesarios. Relojes, escritura, objetos y meditaciones de Armando Meabe.',
+  title, description = tagline,
   image = 'reloj.webp', active = ''
 } = Astro.props;
-const name = 'Vicios de Caballero';
-const links = [['','Portada'], ...Object.entries(sections), ['archivo','Archivo']];
+const links = [['','Portada'], ...Object.entries(sections), ['archivo','Archivo'], ['autor','Sobre mí']];
 const all = await posts();
 const Brand = active === 'Portada' ? 'h1' : 'div';
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -24,6 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{title ? title+' · '+name : name}</title>
   <meta name="description" content={description}/>
+  <meta name="author" content={name}/>
   <meta name="theme-color" content="#101010"/>
   <meta property="og:title" content={title || name}/>
   <meta property="og:description" content={description}/>
@@ -42,7 +43,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <button class="utility menu" aria-label="Menú" aria-haspopup="dialog" aria-controls="menu">
         <Icon name="menu"/><span>Menú</span>
       </button>
-      <Brand class="brand"><a href={url()}>Vicios <i>de</i> Caballero</a></Brand>
+      <Brand class="brand"><a href={url()}>{name}</a></Brand>
       <button class="utility search" aria-label="Buscar artículos" aria-haspopup="dialog" aria-controls="search">
         <span>Buscar</span><Icon name="search"/>
       </button>
@@ -55,11 +56,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <footer>
     <div class="wrap">
       <div>
-        <a class="brand" href={url()}>Vicios <i>de</i> Caballero</a>
-        <p>Una colección de placeres innecesarios</p>
+        <a class="brand" href={url()}>{name}</a>
+        <p>{tagline}</p>
       </div>
       <nav aria-label="Pie de página">
-        <a href={url('autor/')}>El autor</a>
+        <a href={url('autor/')}>Sobre mí</a>
         <a href={url('archivo/')}>Archivo</a>
         <a href={url('rss.xml')}>RSS</a>
       </nav>
@@ -68,16 +69,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 
   <dialog id="menu" class="panel" aria-label="Menú">
     <form method="dialog"><span>Menú</span><button aria-label="Cerrar menú"><Icon name="close"/></button></form>
-    <nav aria-label="Índice de la revista">
-      {[...links,['autor','El autor']].map(([path,label]) =>
+    <nav aria-label="Secciones">
+      {links.map(([path,label]) =>
         <a aria-current={active===label?'page':undefined} href={url(path?path+'/':'')}>{label}<Icon name="arrow"/></a>)}
     </nav>
-    <p>Una colección de placeres innecesarios</p>
-    <a class="author" href={url('autor/')}>Por Armando Meabe</a>
+    <a class="author" href={url('autor/')}>Por {name}</a>
   </dialog>
   <dialog id="search" class="panel" aria-label="Buscar artículos">
     <form method="dialog">
-      <label for="q">Buscar en la revista</label>
+      <label for="q">Buscar en el blog</label>
       <button aria-label="Cerrar búsqueda"><Icon name="close"/></button>
     </form>
     <input id="q" type="search" autocomplete="off" placeholder="Título, tema o palabra…" autofocus/>

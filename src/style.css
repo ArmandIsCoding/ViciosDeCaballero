@@ -51,7 +51,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   padding-top: .16em;
   white-space: nowrap;
 }
-.brand i { font-size: .76em; font-weight: 450; text-transform: none; letter-spacing: -.04em; }
 .utility { display: flex; align-items: center; gap: 13px; min-height: 44px; color: white; font-weight: 700; }
 .utility:hover { color: #d3d3d3; }
 .utility svg { width: 21px; height: 21px; }
@@ -125,6 +124,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .heading h1 { font-size: clamp(50px,5.2vw,90px); }
 .heading > span { color: var(--muted); white-space: nowrap; }
 .listing .heading { border-bottom: 1px solid var(--black); padding-bottom: 22px; margin-bottom: 38px; }
+.heading .vicios { font-size: clamp(36px,5.2vw,90px); }
+.vicios i { font-weight: 420; font-size: .79em; }
+.heading .motto { font: italic 400 clamp(20px,1.7vw,28px)/1.18 var(--serif); letter-spacing: -.012em; margin-top: 12px; }
 .grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 54px 2.5%; }
 .card { display: flex; align-items: flex-start; flex-direction: column; }
 .card .photo { width: 100%; aspect-ratio: 1.5; margin-bottom: 24px; }
@@ -173,8 +175,7 @@ article .photo { cursor: zoom-in; }
 footer .wrap,footer nav,.panel form,#menu nav a,.result { display: flex; align-items: center; justify-content: space-between; }
 footer .wrap { gap: 30px; padding: 52px 0; }
 footer .brand { font-size: clamp(26px,2.5vw,42px); }
-footer p,#menu p { font: italic 400 18px var(--serif); }
-footer p { color: #ccc; margin-top: 5px; }
+footer p { font: italic 400 18px var(--serif); color: #ccc; margin-top: 5px; }
 footer nav { gap: 34px; }
 html:has(.panel[open]) { overflow: hidden; }
 .panel { color: var(--black); background: white; border: 0; padding: 26px clamp(22px,4vw,54px) 44px; width: min(92%,720px); max-height: 90dvh; }
@@ -185,7 +186,7 @@ html:has(.panel[open]) { overflow: hidden; }
 #menu nav a,.result { font-size: 25px; line-height: 1.15; padding: 17px 0; border-bottom: 1px solid var(--line); gap: 12px; }
 #menu nav a[aria-current],#menu nav a:hover,.result:hover { color: var(--red); }
 #menu nav svg { width: 20px; }
-#menu p { margin-top: 36px; }
+#menu .author { display: inline-block; margin-top: 26px; }
 #q { display: block; width: 100%; border: 0; background: #f4f4f4; border-radius: 0; margin-block: 22px; padding: 16px; font: 500 16px var(--sans); color: var(--black); }
 .result small { color: var(--muted); font-size: 10px; text-align: right; }
 
@@ -196,12 +197,16 @@ html:has(.panel[open]) { overflow: hidden; }
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 42px 4%; }
   .feature::before { background: linear-gradient(90deg,#000b,transparent 90%),linear-gradient(transparent 50%,#0008); }
 }
+@media (min-width: 781px) and (max-width: 860px) {
+  .sections { gap: 16px; }
+  .sections a { letter-spacing: .07em; }
+}
 @media (max-width: 780px) {
   .mast { height: 72px; }
   .utility span,.sections { display: none; }
   .mast .utility { width: 44px; }
   .search { justify-content: flex-end; }
-  .brand { font-size: clamp(20px,5.75vw,34px); }
+  .brand { font-size: clamp(20.8px,5.98vw,34px); }
   .mast { width: 92%; }
   .feature { min-height: 470px; align-items: end; padding-block: 110px 90px; }
   .cover .slides .feature::before { background: linear-gradient(0deg,#000e, #0009 41%, #0001 82%); }
@@ -220,6 +225,7 @@ html:has(.panel[open]) { overflow: hidden; }
 }
 @media (max-width: 570px) {
   .mast { height: 64px; }
+  footer .brand { font-size: 25px; }
   .utility svg { width: 19px; }
   .copy { width: 100%; }
   .feature { padding-block: clamp(246px,66vw,320px) 95px; min-height: 510px; }
@@ -255,7 +261,14 @@ html:has(.panel[open]) { overflow: hidden; }
   .expand svg { width: 17px; }
   .result { flex-direction: column; align-items: start; gap: 7px; }
 }
+@media (max-width: 430px) {
+  .heading .vicios { font-size: 9.9vw; }
+}
 @media (max-width: 370px) {
+  .feature .kicker { letter-spacing: .12em; }
+  .feature .kicker::before { width: 16px; }
+  .feature-meta { gap: 10px; }
+  .feature-meta .duration { padding-left: 10px; }
   .heading h2 { font-size: 24px; }
   .heading .action svg { display: none; }
 }

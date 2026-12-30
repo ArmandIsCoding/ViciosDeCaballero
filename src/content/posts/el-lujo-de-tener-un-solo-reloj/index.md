@@ -2,7 +2,7 @@
 title: "El lujo de tener un solo reloj"
 description: "A veces me pregunto cuántos relojes habrá que comprar para darse el gusto de tener uno solo."
 date: "2026-12-18"
-section: Relojería
+section: Reflexiones
 image: el-lujo-de-tener-un-solo-reloj.webp
 alt: "Reloj de acero con esfera azul gastada junto a una vieja foto de un padre y su hijo en la playa"
 featured: false

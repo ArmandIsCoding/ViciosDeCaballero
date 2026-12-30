@@ -1,19 +1,19 @@
-# Vicios de Caballero
+# Armando Meabe
 
-*Una colección de placeres innecesarios.*
+*Escribo sobre las cosas que me hacen detener un rato.*
 
-Revista estática en Astro y Markdown. Con Node 24, ejecutar `npm ci` y `npm run dev`. Para verificar el sitio se usa `npm run build && node scripts/check.mjs`.
+Blog en Astro y Markdown. Con Node 24, ejecutar `npm ci` y `npm run dev`. Para verificar el sitio se usa `npm run build && node scripts/check.mjs`.
 
 ## Edición desde GitHub
 
-Copiar una carpeta de `src/content/posts/` y cambiar el nombre de la carpeta para definir la URL. Evitar los nombres de las secciones, archivo y autor. Editar el encabezado de index.md y escribir el cuerpo en Markdown. Guardar la imagen en `public/img/`.
+Copiar una carpeta de `src/content/posts/` y cambiar el nombre de la carpeta para definir la URL. Evitar los nombres de las secciones actuales y anteriores, archivo y autor. Editar el encabezado de index.md y escribir el cuerpo en Markdown. Guardar la imagen en `public/img/`.
 
 ```yaml
 ---
 title: "Mi próxima nota"
 description: "Una introducción breve."
 date: "2026-12-18"
-section: Relojería
+section: Vicios de Caballero
 image: reloj.webp
 alt: "Cronógrafo de esfera negra"
 film: color
@@ -22,11 +22,13 @@ draft: true
 ---
 ```
 
-Las secciones admitidas son Relojería, Escritura, Objetos de deseo, El buen beber y Meditaciones. Quitar `draft` para mostrar la nota. Los borradores en repositorios públicos son visibles en GitHub. Dejar siempre una nota publicada. La portada abre con la destacada más reciente y permite recorrer hasta tres notas con `featured: true`. Si no hay destacadas, abre con la última publicada. Las imágenes iniciales son ilustraciones generadas con IA.
+Las secciones admitidas son Historias, Aficiones, Reflexiones y Vicios de Caballero. Se definen en `src/editorial.ts`. La sección de una nota se puede cambiar sin modificar su URL. Las rutas de las secciones anteriores se redirigen desde `astro.config.mjs`.
+
+Quitar `draft` para mostrar la nota. Los borradores en repositorios públicos son visibles en GitHub. Dejar siempre una nota publicada. La portada abre con la destacada más reciente y permite recorrer hasta tres notas con `featured: true`. Si no hay destacadas, abre con la última publicada. Las imágenes iniciales son ilustraciones generadas con IA.
 
 ## Fotografía
 
-Elegir un tratamiento con el campo opcional `film` de la nota. La revista aplica una curva de tonos y una textura de grano al mostrar la imagen, también al ampliarla. Los archivos originales y las imágenes que reciben las redes sociales se mantienen intactos.
+Elegir un tratamiento con el campo opcional `film` de la nota. El blog aplica una curva de tonos y una textura de grano al mostrar la imagen, también al ampliarla. Los archivos originales y las imágenes que reciben las redes sociales se mantienen intactos.
 
 | Valor | Uso |
 | --- | --- |

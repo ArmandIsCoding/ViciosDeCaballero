@@ -2,7 +2,7 @@
 title: "Un día de playa en Balcarce"
 description: "Si están en Mar del Plata y se guardan la visita al Museo Fangio para un día de lluvia, corren un riesgo bastante serio. Por ahí les toca toda la semana linda."
 date: "2026-12-28"
-section: Meditaciones
+section: Aficiones
 film: plata
 image: museo-fangio-balcarce/mercedes-18.webp
 alt: "Mercedes-Benz W 196 R carenado, con el 18 en rojo y el tapizado a cuadros, en el Museo Juan Manuel Fangio de Balcarce"

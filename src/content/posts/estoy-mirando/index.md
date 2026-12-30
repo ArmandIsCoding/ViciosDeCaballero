@@ -2,7 +2,7 @@
 title: "Estoy mirando, gracias"
 description: "Hace quince días compramos el reloj que tanto queríamos. ¿Qué hacemos otra vez en la puerta de la relojería?"
 date: "2026-12-18"
-section: Relojería
+section: Vicios de Caballero
 image: estoy-mirando.png
 alt: "TAG Heuer Formula 1 de esfera negra, detalles rojos y correa de caucho en la muñeca frente a una vidriera de relojería"
 featured: false

@@ -2,7 +2,7 @@
 title: "¿Por qué seguimos usando relojes?"
 description: "Llevamos la hora en el bolsillo y, sin embargo, seguimos dándole cuerda. Confesiones de un coleccionista."
 date: "2026-12-18"
-section: Relojería
+section: Vicios de Caballero
 image: reloj.webp
 alt: "Cronógrafo de esfera negra y correa de cuero sobre un escritorio verde"
 featured: true

@@ -5,7 +5,8 @@ import Gallery from '../components/Gallery.astro';
 import Comments from '../components/Comments.astro';
 import Icon from '../components/Icon.astro';
 import {render} from 'astro:content';
-import {url,posts,sections,fecha,minutes} from '../blog';
+import {url,posts,fecha,minutes} from '../blog';
+import {name,sections} from '../editorial';
 
 export async function getStaticPaths() {
   const all = await posts();
@@ -20,14 +21,16 @@ const {post,next,title,items} = Astro.props;
 const {Content} = post ? await render(post) : {};
 const data = post?.data;
 const section = Object.entries(sections).find(([,name]) => name === data?.section)?.[0];
+const isVicios = title === sections['vicios-de-caballero'];
+const motto = isVicios ? 'Una colección de placeres innecesarios.' : undefined;
 ---
-<Layout title={data?.title||title} description={data?.description} image={data?.image} active={data?.section||title}>
+<Layout title={data?.title||title} description={data?.description ?? motto} image={data?.image ?? items?.[0]?.data.image} active={data?.section||title}>
   {post ? <article>
     <header class="article-title wrap">
       <a class="kicker" href={url(section+'/')}>{data.section}</a>
       <h1>{data.title}</h1>
       <div class="meta">
-        <a href={url('autor/')}>Por Armando Meabe</a>
+        <a href={url('autor/')}>Por {name}</a>
         <time datetime={data.date}>{fecha(data.date)}</time>
         <span class="duration"><Icon name="clock"/>{minutes(post.body)} min</span>
       </div>
@@ -46,7 +49,13 @@ const section = Object.entries(sections).find(([,name]) => name === data?.sectio
     <Gallery/>
   </article> :
   <section class="wrap listing">
-    <div class="heading"><h1>{title}</h1><span>{items.length} {items.length===1?'artículo':'artículos'}</span></div>
+    <div class="heading">
+      {isVicios ? <div>
+        <h1 class="vicios">Vicios <i>de</i> Caballero</h1>
+        <p class="motto">{motto}</p>
+      </div> : <h1>{title}</h1>}
+      <span>{items.length} {items.length===1?'artículo':'artículos'}</span>
+    </div>
     {items.length ? <Grid items={items}/> : <p>Próximamente.</p>}
   </section>}
 </Layout>
