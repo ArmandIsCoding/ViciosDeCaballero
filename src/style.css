@@ -176,7 +176,7 @@ footer .wrap,footer nav,.panel form,#menu nav a,.result { display: flex; align-i
 footer .wrap { gap: 30px; padding: 52px 0; }
 footer .brand { font-size: clamp(26px,2.5vw,42px); }
 footer p { font: italic 400 18px var(--serif); color: #ccc; margin-top: 5px; }
-footer nav { gap: 34px; }
+footer nav { gap: 16px 24px; flex-wrap: wrap; }
 html:has(.panel[open]) { overflow: hidden; }
 .panel { color: var(--black); background: white; border: 0; padding: 26px clamp(22px,4vw,54px) 44px; width: min(92%,720px); max-height: 90dvh; }
 .panel::backdrop { background: #000a; }

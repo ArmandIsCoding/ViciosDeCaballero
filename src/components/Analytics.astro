@@ -1,0 +1,85 @@
+---
+const { article } = Astro.props;
+---
+<aside id="analytics-choice" aria-label="Privacidad" hidden data-group={article ? 'Artículos' : 'Otras páginas'}>
+  <p>¿Permitís que use Google Analytics y sus cookies para contar visitas y saber qué artículos se leen y hasta dónde se llega? Podés cambiar tu elección en «Privacidad», al pie de la página.</p>
+  <div>
+    <button id="analytics-no">Rechazar</button>
+    <button id="analytics-yes">Aceptar</button>
+  </div>
+</aside>
+
+<script is:inline>
+(() => {
+  const id = 'G-ZGYD3ESHME';
+  if (location.hostname !== 'meabe.ar') return;
+  const key = 'meabe.analytics.v1';
+  const panel = document.getElementById('analytics-choice');
+  const settings = document.getElementById('analytics-settings');
+  const deny = document.getElementById('analytics-no');
+  let started = false;
+  let choice;
+  try { choice = localStorage.getItem(key); } catch {}
+  settings.hidden = false;
+  settings.onclick = () => {
+    panel.hidden = false;
+    deny.focus({preventScroll:true});
+  };
+
+  function start() {
+    if (started) return;
+    started = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', id, {
+      content_group: panel.dataset.group,
+      page_location: location.origin + location.pathname,
+      page_referrer: document.referrer.split(/[?#]/)[0],
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(script);
+  }
+
+  function select(value) {
+    panel.hidden = true;
+    try { localStorage.setItem(key, value); } catch {}
+    if (value === 'yes') return start();
+    window['ga-disable-' + id] = true;
+    for (const cookie of ['_ga', '_ga_' + id.slice(2)]) {
+      document.cookie = cookie + '=; Max-Age=0; Path=/; Domain=meabe.ar; Secure';
+    }
+    if (started) location.reload();
+  }
+
+  deny.onclick = () => select('no');
+  document.getElementById('analytics-yes').onclick = () => {
+    window['ga-disable-' + id] = false;
+    select('yes');
+  };
+  window.addEventListener('storage', event => {
+    if (event.key === key && event.newValue !== 'yes' && started) {
+      window['ga-disable-' + id] = true;
+      location.reload();
+    }
+  });
+  if (choice === 'yes') start();
+  else if (choice !== 'no') panel.hidden = false;
+})();
+</script>
+
+<style>
+  aside {
+    position: fixed; bottom: 14px; right: 14px; z-index: 5;
+    width: min(400px,100% - 28px); max-height: 70vh; overflow: auto;
+    padding: 18px; background: white; border: 1px solid var(--line);
+    box-shadow: 0 4px 24px #0002; font: 500 14px/1.5 var(--sans);
+  }
+  div { display: flex; gap: 12px; margin-top: 14px; }
+  button { flex: 1; border: 1px solid; min-height: 44px; }
+  button:hover { background: var(--black); color: white; }
+</style>
