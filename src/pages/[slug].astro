@@ -11,7 +11,9 @@ import {name,sections} from '../editorial';
 export async function getStaticPaths() {
   const all = await posts();
   return [
-    ...all.map((post,i) => ({params:{slug:post.id},props:{post,next:all[(i+1)%all.length]}})),
+    ...all.map((post,i) => ({params:{slug:post.id},props:{post,next:
+      [...all.slice(i+1), ...all.slice(0,i)].find(p => p.data.section === post.data.section)
+      ?? all[(i+1)%all.length]}})),
     ...Object.entries({...sections,archivo:'Archivo'}).map(([slug,title]) => ({
       params:{slug},props:{title,items:all.filter(p=>slug==='archivo'||p.data.section===title)}
     }))
@@ -24,7 +26,7 @@ const section = Object.entries(sections).find(([,name]) => name === data?.sectio
 const isVicios = title === sections['vicios-de-caballero'];
 const motto = isVicios ? 'Una colección de placeres innecesarios.' : undefined;
 ---
-<Layout title={data?.title||title} description={data?.description ?? motto} image={data?.image ?? items?.[0]?.data.image} active={data?.section||title}>
+<Layout article={data} title={data?.title||title} description={data?.description ?? motto ?? title + " de Armando Meabe. " + items.map(p => p.data.title).slice(0,3).join(" · ")} image={data?.image ?? items?.[0]?.data.image} active={data?.section||title}>
   {post ? <article>
     <header class="article-title wrap">
       <a class="kicker" href={url(section+'/')}>{data.section}</a>
@@ -37,7 +39,10 @@ const motto = isVicios ? 'Una colección de placeres innecesarios.' : undefined;
     </header>
     <p class="intro">{data.description}</p>
     <a class="photo opening" data-film={data.film} href={url('img/'+data.image)}>
-      <img fetchpriority="high" src={url('img/'+data.image)} alt={data.alt}/>
+      <picture>
+        <source media="(max-width: 600px)" srcset={url('portadas/'+post.id+'.webp')}/>
+        <img fetchpriority="high" src={url('img/'+data.image)} alt={data.alt}/>
+      </picture>
       <span class="expand"><Icon name="expand"/></span>
     </a>
     <div class="prose"><Content/></div>

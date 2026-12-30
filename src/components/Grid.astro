@@ -10,7 +10,7 @@ const {items} = Astro.props;
   {items.map(({id,data,body}) =>
     <a class="card" href={url(id+'/')}>
       <div class="photo" data-film={data.film}>
-        <img loading="lazy" width="768" height="512" src={url('img/'+data.image)} alt={data.alt}/>
+        <img loading="lazy" width="768" height="512" decoding="async" src={url('portadas/'+id+'.webp')} alt={data.alt}/>
       </div>
       <div class="kicker">{data.section}</div>
       <h2>{data.title}</h2>
