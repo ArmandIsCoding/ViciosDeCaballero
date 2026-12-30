@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BASE_PATH: ${{ vars.BASE_PATH || '/' }}
-      SITE_URL: ${{ vars.SITE_URL || 'https://viciosdecaballero.com.ar' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://meabe.ar' }}
       PUBLIC_COMMENTBOX_ID: ${{ vars.PUBLIC_COMMENTBOX_ID }}
     steps:
       - uses: actions/checkout@v6

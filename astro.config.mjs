@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 const base = (process.env.BASE_PATH || '/').replace(/\/*$/, '/');
 
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://viciosdecaballero.com.ar',
+  site: process.env.SITE_URL || 'https://meabe.ar',
   base,
   trailingSlash: 'always',
   redirects: {
