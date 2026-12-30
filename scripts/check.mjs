@@ -39,6 +39,8 @@ function localFile(url, from) {
   return path;
 }
 
+const pages = [];
+const posts = [];
 for (const file of files) {
   const page = new URL(base + file.replace(/index\.html$/, ''), origin);
   const html = readFileSync('dist/' + file, 'utf8');
@@ -50,6 +52,23 @@ for (const file of files) {
     continue;
   }
   if (file === 'index.html') checkHome(html);
+  pages.push(page.href);
+  const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s);
+  assert(json, file);
+  const graph = JSON.parse(json[1])['@graph'];
+  const author = graph.find(node => node['@type'] === 'Person');
+  assert.equal(author.name, brand);
+  assert.equal(author.url, origin + base + 'autor/');
+  assert(graph.some(node => node['@type'] === 'WebSite' && node.url === origin + base));
+  const post = graph.find(node => node['@type'] === 'BlogPosting');
+  if (post) {
+    posts.push(page.href);
+    assert.equal(post.url, page.href);
+    assert.equal(post.author['@id'], author['@id']);
+    assert(post.headline && post.datePublished && post.dateModified >= post.datePublished, file);
+    localFile(new URL(post.image), file);
+    localFile(new URL(base + 'portadas/' + file.split('/')[0] + '.webp', origin), file);
+  }
   let headings = 0;
   const canonical = [];
   const ogImages = [];
@@ -87,4 +106,12 @@ assert.equal(links[0][1], origin + base, 'La portada del RSS no coincide');
 for (const [, link] of links) {
   assert(files.includes(localFile(new URL(link), 'rss.xml')), link);
 }
-console.log(`${files.length} páginas y RSS verificados.`);
+assert.deepEqual(posts.sort(), links.slice(1).map(match => match[1]).sort());
+const robots = readFileSync('dist/robots.txt', 'utf8');
+assert(robots.includes('Sitemap: ' + origin + base + 'sitemap-index.xml'));
+function locations(path) {
+  return [...readFileSync('dist/' + path, 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+}
+const listed = locations('sitemap-index.xml').flatMap(link => locations(localFile(new URL(link), 'sitemap')));
+assert.deepEqual(listed.sort(), pages.sort());
+console.log(pages.length, 'páginas,', posts.length, 'artículos, redirecciones, RSS y sitemap verificados.');

@@ -9,7 +9,7 @@ const all = await posts();
 const featured = all.filter(p=>p.data.featured).slice(0,3);
 if (!featured.length) featured.push(all[0]);
 ---
-<Layout active="Portada" image={featured[0].data.image}>
+<Layout description="Blog de Armando Meabe. Historias de familia, relojes, automovilismo y reflexiones desde Santa Fe, Argentina." active="Portada" image={featured[0].data.image}>
   <Cover items={featured}/>
   <section class="wrap latest">
     <div class="heading">
