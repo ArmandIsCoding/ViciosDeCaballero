@@ -3,8 +3,8 @@ title: "¿Y si resulta que no me gusta?"
 description: "Tengo un reloj que uso todas las mañanas para decidir cuál me voy a poner."
 date: "2026-12-31"
 section: Vicios de Caballero
-image: y-si-resulta-que-no-me-gusta/la-caja.webp
-alt: "Caja de madera abierta a la luz de la mañana. Una almohadilla está vacía y en la otra hay un reloj de esfera azul y correa marrón."
+image: y-si-resulta-que-no-me-gusta/bulova.webp
+alt: "Reloj Bulova de esfera oscura, tres subesferas y brazalete metálico sobre una correa marrón. Al fondo, un despertador rojo."
 film: color
 featured: true
 ---

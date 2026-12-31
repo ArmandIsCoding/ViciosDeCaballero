@@ -76,6 +76,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .photo[data-film="mono"]::after { opacity: .17; }
 
+/* El Bulova descansa de costado. Dejar la corona a la vista y la esfera a la derecha del título. */
+@media (min-width: 781px) {
+  .opening[href$="/y-si-resulta-que-no-me-gusta/bulova.webp"] img {
+    aspect-ratio: 1.8;
+    object-position: 50% 56%;
+  }
+  .feature .photo:has(img[src$="/y-si-resulta-que-no-me-gusta/bulova.webp"]) {
+    left: auto;
+    width: min(64%, 1240px);
+    mask-image: linear-gradient(to right, transparent, #000 32%);
+  }
+}
+
 /* Portada */
 .cover { position: relative; color: white; background: var(--black); }
 .slides { display: grid; }
